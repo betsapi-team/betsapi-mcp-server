@@ -98,7 +98,7 @@ The token is added server-side and is never exposed as an MCP tool argument. Whe
 
 ## Development
 
-The automated client tests cover token handling, query construction, rate-limit headers, HTTP/API failures, malformed responses, request timeouts, and token redaction. They use mocked HTTP responses and do not require a live BetsAPI token.
+Automated tests cover API client behavior (token handling, query construction, rate-limit headers, HTTP/API failures, malformed responses, request timeouts, and token redaction), tool registration and input validation, and MCP protocol discovery/invocation over an in-memory transport. Tests use mocked provider responses and do not require a live BetsAPI token.
 
 ```bash
 npm install
