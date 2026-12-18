@@ -48,7 +48,7 @@ test("sends token and query parameters and returns rate-limit headers", async ()
     });
   }) as typeof fetch;
 
-  const result = await new BetsApiClient().get("/v3/events/inplay", { sport_id: 1, optional: undefined });
+  const result = await new BetsApiClient().get("/v3/events/inplay", { sport_id: 1, optional: undefined, token: "attacker-controlled" });
   const url = new URL(requestedUrl);
   assert.equal(url.pathname, "/v3/events/inplay");
   assert.equal(url.searchParams.get("token"), "test-secret-token");
