@@ -21,12 +21,12 @@ export class BetsApiClient {
     const token = process.env.BETSAPI_TOKEN;
     if (!token) throw new Error("BETSAPI_TOKEN is required. Set it in your environment before starting the server.");
     this.token = token;
-    this.baseUrl = (process.env.BETSAPI_BASE_URL || DEFAULT_BASE_URL).replace(/\\/+$/, "");
+    this.baseUrl = (process.env.BETSAPI_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, "");
     this.timeoutMs = Number(process.env.BETSAPI_TIMEOUT_MS || 15000);
   }
 
   async get(path: string, params: Record<string, string | number | boolean | undefined>): Promise<BetsApiResult> {
-    const url = new URL(`${this.baseUrl}/${path.replace(/^\\/+/, "")}`);
+    const url = new URL(`${this.baseUrl}/${path.replace(/^\/+/, "")}`);
     url.searchParams.set("token", this.token);
     for (const [key, value] of Object.entries(params)) if (value !== undefined) url.searchParams.set(key, String(value));
 
@@ -40,7 +40,7 @@ export class BetsApiClient {
       catch { throw new BetsApiError("BetsAPI returned a non-JSON response.", response.status, raw.slice(0, 1000)); }
 
       if (!response.ok) throw new BetsApiError(`BetsAPI HTTP request failed with status ${response.status}.`, response.status, body);
-      if (body && typeof body === "object" && "success" in body && (body as {success?: unknown}).success === 0) {
+      if (body && typeof body === "object" && "success" in body && ((body as {success?: unknown}).success === 0 || (body as {success?: unknown}).success === false)) {
         throw new BetsApiError("BetsAPI reported an unsuccessful API response.", response.status, body);
       }
       return {
