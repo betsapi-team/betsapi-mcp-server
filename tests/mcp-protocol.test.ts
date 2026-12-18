@@ -10,6 +10,7 @@ test("MCP client discovers and invokes registered BetsAPI tools over an in-memor
   const fakeClient = {
     async get(path: string, params: Record<string, unknown>) {
       calls.push({ path, params });
+      if (path === "/v2/event/odds") throw new Error("simulated provider failure");
       return {
         data: { success: 1, results: [{ id: "event-123" }] },
         rateLimit: { limit: "3600", remaining: "3599", reset: "123456" },
@@ -43,6 +44,13 @@ test("MCP client discovers and invokes registered BetsAPI tools over an in-memor
     assert.equal(result.isError, undefined);
     assert.equal((result.content[0] as { text: string }).text.includes('"event-123"'), true);
     assert.deepEqual(calls, [{ path: "/v3/events/inplay", params: { sport_id: 1, league_id: undefined } }]);
+
+    const failed = await client.callTool({
+      name: "get_event_odds",
+      arguments: { event_id: "event-123" },
+    });
+    assert.equal(failed.isError, true);
+    assert.equal((failed.content[0] as { text: string }).text.includes("simulated provider failure"), true);
 
     const invalid = await client.callTool({
       name: "get_inplay_events",
