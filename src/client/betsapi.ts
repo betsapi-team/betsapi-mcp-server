@@ -22,7 +22,9 @@ export class BetsApiClient {
     if (!token) throw new Error("BETSAPI_TOKEN is required. Set it in your environment before starting the server.");
     this.token = token;
     this.baseUrl = (process.env.BETSAPI_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, "");
-    const timeoutMs = Number(process.env.BETSAPI_TIMEOUT_MS || 15000);\n    if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) throw new Error("BETSAPI_TIMEOUT_MS must be a positive number.");\n    this.timeoutMs = timeoutMs;
+    const timeoutMs = Number(process.env.BETSAPI_TIMEOUT_MS || 15000);
+    if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) throw new Error("BETSAPI_TIMEOUT_MS must be a positive number.");
+    this.timeoutMs = timeoutMs;
   }
 
   async get(path: string, params: Record<string, string | number | boolean | undefined>): Promise<BetsApiResult> {
@@ -54,7 +56,8 @@ export class BetsApiClient {
     } catch (error) {
       if (error instanceof BetsApiError) throw error;
       if (error instanceof Error && error.name === "AbortError") throw new BetsApiError(`BetsAPI request timed out after ${this.timeoutMs} ms.`);
-      // Do not forward fetch error messages: they may contain the full URL, including the API token.\n      throw new BetsApiError("BetsAPI network request failed.");
+      // Do not forward fetch error messages: they may contain the full URL, including the API token.
+      throw new BetsApiError("BetsAPI network request failed.");
     } finally { clearTimeout(timeout); }
   }
 }
