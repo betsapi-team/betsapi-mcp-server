@@ -30,7 +30,9 @@ export class BetsApiClient {
   async get(path: string, params: Record<string, string | number | boolean | undefined>): Promise<BetsApiResult> {
     const url = new URL(`${this.baseUrl}/${path.replace(/^\/+/, "")}`);
     url.searchParams.set("token", this.token);
-    for (const [key, value] of Object.entries(params)) {\n      if (key !== "token" && value !== undefined) url.searchParams.set(key, String(value));\n    }
+    for (const [key, value] of Object.entries(params)) {
+      if (key !== "token" && value !== undefined) url.searchParams.set(key, String(value));
+    }
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), this.timeoutMs);
