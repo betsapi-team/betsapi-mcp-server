@@ -18,7 +18,7 @@ The event-history tool returns team match history; it is **not** a historical-od
 
 ## Requirements
 
-- Node.js 20 or later
+- Node.js 20.6.0 or later
 - A BetsAPI API token
 - Subscription access for the endpoints you intend to use
 
@@ -44,6 +44,8 @@ Build and run:
 npm run build
 npm start
 ```
+
+The `start` and `dev` scripts load `.env` using Node.js's built-in `--env-file` option. This requires Node.js 20.6.0 or later. Variables already present in the process environment take precedence over values in `.env`.
 
 For local development, run `npm run dev`.
 
