@@ -16,6 +16,8 @@ An open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 
 
 The event-history tool returns team match history; it is **not** a historical-odds archive. Event odds coverage depends on the sport, market, source, and subscription. The Events API odds endpoint does not represent every bookmaker and every available market.
 
+The official Upcoming Events and Ended Events documentation lists the optional `skip_esports` parameter but does not specify its accepted value format. This MCP server intentionally does not expose that parameter until its type and accepted values can be confirmed, rather than guessing a Boolean or string contract.
+
 ## Requirements
 
 - Node.js 20 or later
@@ -73,7 +75,7 @@ Do not commit `.env`, paste your token into issues, or expose it in screenshots 
 
 ### get_upcoming_events / get_ended_events
 - `sport_id` (required)
-- `league_id`, `team_id`, `cc`, `day`, `skip_esports`, `page` (optional)
+- `league_id`, `team_id`, `cc`, `day`, `page` (optional)
 - `day`: `YYYYMMDD`
 - `page`: 1–100
 
@@ -110,6 +112,10 @@ npm run build
 ## Documentation
 
 - [BetsAPI API documentation](https://betsapi.com/docs)
+- [Upcoming Events API](https://betsapi.com/docs/events/upcoming.html)
+- [Ended Events API](https://betsapi.com/docs/events/ended.html)
+- [Event Odds API](https://betsapi.com/docs/events/odds.html)
+- [Event History API](https://betsapi.com/docs/events/history.html)
 - [MCP documentation](https://modelcontextprotocol.io/docs)
 
 ## Disclaimer

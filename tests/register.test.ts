@@ -56,6 +56,13 @@ test("validates YYYYMMDD dates and page bounds for event lists", () => {
   assert.equal(schema.safeParse({ sport_id: 1, page: 101 }).success, false);
 });
 
+test("does not expose skip_esports until the official value format is documented", () => {
+  const { tools } = createHarness();
+  const schema = z.object(tools.get("get_upcoming_events")!.schema);
+  assert.equal(Object.hasOwn(schema.shape, "skip_esports"), false);
+  assert.equal(Object.hasOwn(z.object(tools.get("get_ended_events")!.schema).shape, "skip_esports"), false);
+});
+
 test("routes event odds and history requests to their documented endpoints", async () => {
   const { tools, calls } = createHarness();
   await tools.get("get_event_odds")!.handler({ event_id: "123", odds_market: "1" });
