@@ -8,8 +8,7 @@ const commonEventFilters = {
   league_id: optionalPositiveInt.describe("Optional BetsAPI league ID."),
   team_id: optionalPositiveInt.describe("Optional BetsAPI team ID."),
   cc: z.string().min(2).max(3).optional().describe("Optional country code."),
-  day: z.string().regex(/^\d{8}$/).optional().describe("Optional date in YYYYMMDD format."),
-  skip_esports: z.boolean().optional().describe("Whether to exclude esports events, if supported by the endpoint."),
+  day: z.string().regex(/^\\d{8}$/).optional().describe("Optional date in YYYYMMDD format."),
   page: z.number().int().min(1).max(100).optional().describe("Page number, maximum 100."),
 };
 
@@ -34,7 +33,7 @@ export function registerTools(server: McpServer, client: BetsApiClient) {
       catch (e) { return errorOutput(e); }
     });
 
-  server.tool("get_upcoming_events", "Get upcoming fixtures with optional league, team, country, date, esports, and page filters.",
+  server.tool("get_upcoming_events", "Get upcoming fixtures with optional league, team, country, date, and page filters.",
     commonEventFilters, async (args) => {
       try { const r = await request(client, "/v3/events/upcoming", args); return output(r.data, r.rateLimit); }
       catch (e) { return errorOutput(e); }
