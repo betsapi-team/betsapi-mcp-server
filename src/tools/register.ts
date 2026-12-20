@@ -8,7 +8,7 @@ const commonEventFilters = {
   league_id: optionalPositiveInt.describe("Optional BetsAPI league ID."),
   team_id: optionalPositiveInt.describe("Optional BetsAPI team ID."),
   cc: z.string().min(2).max(3).optional().describe("Optional country code."),
-  day: z.string().regex(/^\\d{8}$/).optional().describe("Optional date in YYYYMMDD format."),
+  day: z.string().regex(/^\d{8}$/).optional().describe("Optional date in YYYYMMDD format."),
   page: z.number().int().min(1).max(100).optional().describe("Page number, maximum 100."),
 };
 
